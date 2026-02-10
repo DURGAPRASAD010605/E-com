@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Modern E-Commerce Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="social-links">
+                    <a href="#" class="social-link">📘 Facebook</a>
+                    <a href="#" class="social-link">🐦 Twitter</a>
+                    <a href="#" class="social-link">📷 Instagram</a>
+                    <a href="#" class="social-link">💼 LinkedIn</a>
+                </div>
+                <div class="top-bar-right">
+                    <select class="currency-selector">
+                        <option>USD $</option>
+                        <option>EUR €</option>
+                        <option>GBP £</option>
+                    </select>
+                    <select class="language-selector">
+                        <option>ENGLISH</option>
+                        <option>FRENCH</option>
+                        <option>GERMAN</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Shipping Banner -->
+    <div class="free-shipping-banner">
+        <div class="container">
+            🚚 FREE SHIPPING ON ORDERS OVER $50!
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="header">
+        <div class="container">
+            <div class="main-header">
+                <div class="header-content">
+                    <a href="index.html" class="logo">Anon</a>
+                    
+                    <div class="search-container">
+                        <div class="search-wrapper">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="search-bar" 
+                                placeholder="Search for products..."
+                            >
+                            <button class="search-btn">🔍 Search</button>
+                        </div>
+                    </div>
+                    
+                    <div class="header-actions">
+                        <a href="#" class="header-action">
+                            <span class="header-action-icon">👤</span>
+                            <span>Account</span>
+                        </a>
+                        <a href="#" class="header-action">
+                            <span class="header-action-icon">❤️</span>
+                            <span>Favorites</span>
+                        </a>
+                        <a href="cart.html" class="header-action">
+                            <span class="header-action-icon">🛒</span>
+                            <span>Cart</span>
+                            <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+                        </a>
+                        <button id="themeToggle" class="theme-toggle">🌙</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">HOME</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">CATEGORIES</a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-content">
+                            <div class="mega-menu-column">
+                                <h3>Electronics</h3>
+                                <ul class="mega-menu-list">
+                                    <li><a href="#">Desktop</a></li>
+                                    <li><a href="#">Laptop</a></li>
+                                    <li><a href="#">Tablet</a></li>
+                                    <li><a href="#">Mobile</a></li>
+                                    <li><a href="#">Accessories</a></li>
+                                </ul>
+                                <div class="mega-menu-banner">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=200&h=120&fit=crop" alt="Electronics">
+                                    <h4>Headphone Collection</h4>
+                                    <div class="discount">Flat 30% off</div>
+                                    <button class="banner-btn">SHOP NOW</button>
+                                </div>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Men's Fashion</h3>
+                                <ul class="mega-menu-list">
+                                    <li><a href="#">Formal</a></li>
+                                    <li><a href="#">Casual</a></li>
+                                    <li><a href="#">Sports</a></li>
+                                    <li><a href="#">Shoes</a></li>
+                                    <li><a href="#">Accessories</a></li>
+                                </ul>
+                                <div class="mega-menu-banner">
+                                    <img src="https://images.unsplash.com/photo-1551698618-1d74a5c7d64f?w=200&h=120&fit=crop" alt="Men's Fashion">
+                                    <h4>Men's Fashion</h4>
+                                    <div class="discount">Flat 19% off</div>
+                                    <button class="banner-btn">SHOP NOW</button>
+                                </div>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Women's Fashion</h3>
+                                <ul class="mega-menu-list">
+                                    <li><a href="#">Dresses</a></li>
+                                    <li><a href="#">Tops</a></li>
+                                    <li><a href="#">Jeans</a></li>
+                                    <li><a href="#">Shoes</a></li>
+                                    <li><a href="#">Bags</a></li>
+                                </ul>
+                                <div class="mega-menu-banner">
+                                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de81d0df?w=200&h=120&fit=crop" alt="Women's Fashion">
+                                    <h4>Women's Fashion</h4>
+                                    <div class="discount">Flat 35% off</div>
+                                    <button class="banner-btn">SHOP NOW</button>
+                                </div>
+                            </div>
+                            <div class="mega-menu-column">
+                                <h3>Home & Living</h3>
+                                <ul class="mega-menu-list">
+                                    <li><a href="#">Furniture</a></li>
+                                    <li><a href="#">Decor</a></li>
+                                    <li><a href="#">Kitchen</a></li>
+                                    <li><a href="#">Bedding</a></li>
+                                    <li><a href="#">Lighting</a></li>
+                                </ul>
+                                <div class="mega-menu-banner">
+                                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&h=120&fit=crop" alt="Mouse Collection">
+                                    <h4>Mouse Collection</h4>
+                                    <div class="discount">Flat 50% off</div>
+                                    <button class="banner-btn">SHOP NOW</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">MEN'S</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">WOMEN'S</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">JEWELRY</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">PERFUME</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">BLOG</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">HOT OFFERS</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">CATEGORY</h3>
+                        <ul class="category-list">
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">👔</span> Clothes</span>
+                                    <span class="expand-icon">+</span>
+                                </a>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">👟</span> Footwear</span>
+                                    <span class="category-count">(245)</span>
+                                </a>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">💍</span> Jewelry</span>
+                                    <span class="expand-icon">+</span>
+                                </a>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">👃</span> Perfume</span>
+                                    <span class="category-count">(89)</span>
+                                </a>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">💄</span> Cosmetics</span>
+                                    <span class="expand-icon">+</span>
+                                </a>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">👓</span> Glasses</span>
+                                    <span class="category-count">(156)</span>
+                                </a>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link">
+                                    <span><span class="category-icon">👜</span> Bags</span>
+                                    <span class="expand-icon">+</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">BEST SELLERS</h3>
+                        <div class="best-sellers">
+                            <div class="best-seller-item">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=60&h=60&fit=crop" alt="Product" class="best-seller-image">
+                                <div class="best-seller-info">
+                                    <div class="best-seller-name">Men Yarn Fleece Winter Wear</div>
+                                    <div class="best-seller-rating">⭐⭐⭐⭐⭐</div>
+                                    <div class="best-seller-price">$299</div>
+                                </div>
+                            </div>
+                            <div class="best-seller-item">
+                                <img src="https://images.unsplash.com/photo-1495386198419-a93aa48551c6?w=60&h=60&fit=crop" alt="Product" class="best-seller-image">
+                                <div class="best-seller-info">
+                                    <div class="best-seller-name">Running & Trekking Shoes</div>
+                                    <div class="best-seller-rating">⭐⭐⭐⭐</div>
+                                    <div class="best-seller-price">$199</div>
+                                </div>
+                            </div>
+                            <div class="best-seller-item">
+                                <img src="https://images.unsplash.com/photo-1515372039744-b8e02a5ae9c2?w=60&h=60&fit=crop" alt="Product" class="best-seller-image">
+                                <div class="best-seller-info">
+                                    <div class="best-seller-name">Pocket Watch Leather</div>
+                                    <div class="best-seller-rating">⭐⭐⭐⭐⭐</div>
+                                    <div class="best-seller-price">$149</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Area -->
+                <div class="main-area">
+                    <!-- Banner Section -->
+                    <div class="banner-section">
+                        <div class="main-banner">
+                            <div class="banner-content">
+                                <h1 class="banner-title">Women's Latest Fashion Sale</h1>
+                                <p class="banner-subtitle">Get up to 70% off on selected items</p>
+                                <button class="banner-btn">SHOP NOW</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Bar -->
+                    <div class="category-bar">
+                        <div class="category-items">
+                            <div class="category-card">
+                                <span class="category-card-icon">👕</span>
+                                <span class="category-card-name">T-SHIRTS</span>
+                                <span class="category-card-count">(120)</span>
+                                <a href="#" class="show-all-link">Show All</a>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-card-icon">🧥</span>
+                                <span class="category-card-name">JACKET</span>
+                                <span class="category-card-count">(85)</span>
+                                <a href="#" class="show-all-link">Show All</a>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-card-icon">⌚</span>
+                                <span class="category-card-name">WATCH</span>
+                                <span class="category-card-count">(45)</span>
+                                <a href="#" class="show-all-link">Show All</a>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-card-icon">🧢</span>
+                                <span class="category-card-name">HAT & CAPS</span>
+                                <span class="category-card-count">(67)</span>
+                                <a href="#" class="show-all-link">Show All</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters Section -->
+                    <div class="filters-section">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="default">Sort by</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Best Rating</option>
+                        </select>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Loading amazing products...</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                    <!-- Products Grid -->
+                    <div id="productsGrid" class="products-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <!-- Deal of the Day -->
+                    <div class="deal-section">
+                        <div class="deal-header">
+                            <h2 class="deal-title">Deal Of The Day</h2>
+                            <div class="deal-timer">
+                                <div class="timer-block">
+                                    <span class="timer-value">12</span>
+                                    <span class="timer-label">Hours</span>
+                                </div>
+                                <div class="timer-block">
+                                    <span class="timer-value">45</span>
+                                    <span class="timer-label">Minutes</span>
+                                </div>
+                                <div class="timer-block">
+                                    <span class="timer-value">30</span>
+                                    <span class="timer-label">Seconds</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-bar" style="width: 65%;"></div>
+                        </div>
+                        <div class="deal-products">
+                            <!-- Deal products will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">
+                <h4>BRAND DIRECTORY</h4>
+                <div class="brand-categories">
+                    <span class="brand-category">T-SHIRTS</span>
+                    <span class="brand-category">JACKET</span>
+                    <span class="brand-category">WATCH</span>
+                    <span class="brand-category">HAT & CAPS</span>
+                    <span class="brand-category">GLASSES & LENS</span>
+                    <span class="brand-category">SHORTS & JEANS</span>
+                    <span class="brand-category">COATS</span>
+                    <span class="brand-category">PANTS</span>
+                    <span class="brand-category">SHIRTS</span>
+                    <span class="brand-category">SWEATERS</span>
+                    <span class="brand-category">HOME</span>
+                    <span class="brand-category">FASHION</span>
+                    <span class="brand-category">FOOTWEAR</span>
+                    <span class="brand-category">JEWELRY</span>
+                    <span class="brand-category">COSMETICS</span>
+                </div>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>POPULAR CATEGORIES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Home & Garden</a></li>
+                        <li><a href="#">Sports</a></li>
+                        <li><a href="#">Books</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>PRODUCTS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Sale Items</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Special Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>OUR COMPANY</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>SERVICES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>CONTACT</h3>
+                <ul class="footer-links">
+                    <li>📍 123 Fashion Street, NY 10001</li>
+                    <li>📞 +1 (555) 123-4567</li>
+                    <li>✉️ support@shophub.com</li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub - College Competition Project. All rights reserved.</p>
+                <p>Built with ❤️ using HTML, CSS, JavaScript & Node.js</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Bell -->
+    <div class="notification-bell">
+        🔔
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>

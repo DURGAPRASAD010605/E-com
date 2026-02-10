@@ -85,7 +85,7 @@
     "name": "Dumbbells Set",
     "price": 2999,
     "category": "Sports",
-    "image": "https://images.unsplash.com/photo-1517964753933-35a3472e3f85?w=300&h=300&fit=crop",
+    "image": "https://m.media-amazon.com/images/I/61CDLd-rFwL._AC_UF894,1000_QL80_.jpg?w=300&h=300&fit=crop",
     "rating": 4.5,
     "description": "Adjustable dumbbells set for home workouts"
   },
@@ -130,7 +130,7 @@
     "name": "Blender Pro",
     "price": 3499,
     "category": "Home",
-    "image": "https://images.unsplash.com/photo-1571875222646-34a2ffd4a6c8?w=300&h=300&fit=crop",
+    "image": "https://m.media-amazon.com/images/I/71Yna+hE0wL._AC_UF894,1000_QL80_.jpg?w=300&h=300&fit=crop",
     "rating": 4.2,
     "description": "High-power blender for smoothies and cooking"
   }

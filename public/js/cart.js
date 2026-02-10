@@ -133,6 +133,13 @@ async function updateQuantity(productId, change) {
                 total + (item.product.price * item.quantity), 0
             );
             
+            // Update localStorage to sync with main page
+            const localStorageCart = cartItems.map(item => ({
+                productId: item.productId,
+                quantity: item.quantity
+            }));
+            localStorage.setItem('cart', JSON.stringify(localStorageCart));
+            
             renderCart();
             updateCartSummary();
         } else {
@@ -164,6 +171,13 @@ async function removeFromCart(productId) {
                 total + (item.product.price * item.quantity), 0
             );
             
+            // Update localStorage to sync with main page
+            const localStorageCart = cartItems.map(item => ({
+                productId: item.productId,
+                quantity: item.quantity
+            }));
+            localStorage.setItem('cart', JSON.stringify(localStorageCart));
+            
             renderCart();
             updateCartSummary();
             showSuccess('Item removed from cart');
@@ -192,6 +206,10 @@ async function clearCart() {
         if (data.success) {
             cartItems = [];
             cartTotal = 0;
+            
+            // Update localStorage to sync with main page
+            localStorage.setItem('cart', JSON.stringify([]));
+            
             renderCart();
             updateCartSummary();
             showSuccess('Cart cleared');

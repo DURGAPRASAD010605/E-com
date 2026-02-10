@@ -1,3 +1,78 @@
+// ===== DEAL OF THE DAY COUNTDOWN =====
+let dealEndTime = new Date().getTime() + (12 * 60 * 60 * 1000) + (45 * 60 * 1000) + (30 * 1000); // 12 hours, 45 minutes, 30 seconds from now
+
+function updateDealTimer() {
+    const now = new Date().getTime();
+    const distance = dealEndTime - now;
+    
+    if (distance < 0) {
+        // Deal has ended
+        const hoursEl = document.querySelector('.timer-value:nth-child(1)');
+        const minutesEl = document.querySelector('.timer-value:nth-child(2)');
+        const secondsEl = document.querySelector('.timer-value:nth-child(3)');
+        
+        if (hoursEl) hoursEl.textContent = '00';
+        if (minutesEl) minutesEl.textContent = '00';
+        if (secondsEl) secondsEl.textContent = '00';
+        return;
+    }
+    
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    // Update display with leading zeros
+    const hoursEl = document.querySelector('.timer-value:nth-child(1)');
+    const minutesEl = document.querySelector('.timer-value:nth-child(2)');
+    const secondsEl = document.querySelector('.timer-value:nth-child(3)');
+    
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+}
+
+// Initialize countdown when page loads
+function initializeCountdown() {
+    // Start the countdown
+    updateDealTimer();
+    setInterval(updateDealTimer, 1000); // Update every second
+    
+    // Update progress bar
+    updateDealProgress();
+    setInterval(updateDealProgress, 5000); // Update progress every 5 seconds
+}
+
+// Check if DOM is already loaded
+if (document.readyState === 'loading' || document.readyState === 'interactive') {
+    initializeCountdown();
+} else {
+    document.addEventListener('DOMContentLoaded', initializeCountdown);
+}
+
+function updateDealProgress() {
+    const now = new Date().getTime();
+    const totalDealTime = 12 * 60 * 60 * 1000; // 12 hours in milliseconds
+    const elapsed = now - (dealEndTime - totalDealTime);
+    const progress = Math.min((elapsed / totalDealTime) * 100, 100);
+    
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) {
+        progressBar.style.width = progress + '%';
+    }
+}
+
+// ===== FIRST VISIT SPLASH SCREEN =====
+function checkFirstVisit() {
+    const hasVisited = localStorage.getItem('hasVisitedAnon');
+    if (!hasVisited) {
+        // First visit - redirect to splash screen
+        localStorage.setItem('hasVisitedAnon', 'true');
+        window.location.href = 'splash.html';
+        return true;
+    }
+    return false;
+}
+
 // ===== GLOBAL VARIABLES =====
 let products = [];
 let cart = [];
@@ -25,11 +100,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function initializeApp() {
     try {
+        // Check if first visit
+        if (checkFirstVisit()) {
+            return; // Will redirect to splash screen
+        }
+        
         // Load theme preference
         loadTheme();
-        
-        // Load products
-        await loadProducts();
         
         // Load cart from localStorage
         loadCartFromStorage();
@@ -37,13 +114,16 @@ async function initializeApp() {
         // Setup event listeners
         setupEventListeners();
         
-        // Render products
-        renderProducts(products);
+        // Load products
+        await loadProducts();
         
         // Update cart badge
         updateCartBadge();
         
-        hideLoading();
+        // Initialize countdown
+        initializeCountdown();
+        
+        console.log('App initialized successfully');
     } catch (error) {
         showError('Failed to initialize app: ' + error.message);
     }
@@ -54,6 +134,17 @@ function setupEventListeners() {
     // Search functionality
     if (elements.searchInput) {
         elements.searchInput.addEventListener('input', handleSearch);
+        elements.searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+    }
+    
+    // Search button functionality
+    const searchBtn = document.querySelector('.search-btn');
+    if (searchBtn) {
+        searchBtn.addEventListener('click', handleSearch);
     }
     
     // Filter functionality
@@ -159,12 +250,40 @@ function populateCategories() {
 
 // ===== SEARCH AND FILTER =====
 function handleSearch() {
-    const searchTerm = elements.searchInput.value.toLowerCase();
+    const searchTerm = elements.searchInput.value.toLowerCase().trim();
     
-    filteredProducts = products.filter(product => 
-        product.name.toLowerCase().includes(searchTerm) ||
-        product.category.toLowerCase().includes(searchTerm)
-    );
+    if (searchTerm === '') {
+        filteredProducts = [...products];
+    } else {
+        filteredProducts = products.filter(product => {
+            const name = product.name.toLowerCase();
+            const category = product.category.toLowerCase();
+            const description = product.description.toLowerCase();
+            const search = searchTerm.toLowerCase();
+            
+            // Exact match
+            if (name.includes(search) || category.includes(search) || description.includes(search)) {
+                return true;
+            }
+            
+            // Fuzzy matching for common typos
+            const searchVariations = [
+                search,
+                search.replace(/ll/g, 'l'), // dumbell -> dumbel
+                search.replace(/l/g, 'll'), // dumbel -> dumbell
+                search.replace(/set/g, 'sets'), // set -> sets
+                search.replace(/sets/g, 'set'), // sets -> set
+                search.replace(/\s+/g, ''), // remove spaces
+                search.replace(/\s+/g, 's'), // space -> s
+            ];
+            
+            return searchVariations.some(variation => 
+                name.includes(variation) || 
+                category.includes(variation) || 
+                description.includes(variation)
+            );
+        });
+    }
     
     applyCurrentSort();
     renderProducts(filteredProducts);
@@ -183,6 +302,27 @@ function handleFilter() {
     
     applyCurrentSort();
     renderProducts(filteredProducts);
+}
+
+// New function to handle mega menu category filtering
+function filterByCategory(category) {
+    filteredProducts = products.filter(product => 
+        product.category.toLowerCase() === category.toLowerCase()
+    );
+    
+    applyCurrentSort();
+    renderProducts(filteredProducts);
+    
+    // Update the category filter dropdown
+    if (elements.categoryFilter) {
+        elements.categoryFilter.value = category;
+    }
+    
+    // Scroll to products section
+    const productsSection = document.querySelector('.main-area');
+    if (productsSection) {
+        productsSection.scrollIntoView({ behavior: 'smooth' });
+    }
 }
 
 function handleSort() {
@@ -340,3 +480,4 @@ function navigateTo(page) {
 // ===== EXPORT FUNCTIONS FOR GLOBAL USE =====
 window.addToCart = addToCart;
 window.navigateTo = navigateTo;
+window.filterByCategory = filterByCategory;
