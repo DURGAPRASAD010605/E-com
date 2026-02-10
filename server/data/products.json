@@ -1,0 +1,137 @@
+[
+  {
+    "id": "1",
+    "name": "Wireless Bluetooth Headphones",
+    "price": 2999,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop",
+    "rating": 4.5,
+    "description": "Premium wireless headphones with noise cancellation"
+  },
+  {
+    "id": "2",
+    "name": "Smart Watch Pro",
+    "price": 8999,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop",
+    "rating": 4.8,
+    "description": "Advanced fitness tracking and health monitoring"
+  },
+  {
+    "id": "3",
+    "name": "Leather Jacket",
+    "price": 4999,
+    "category": "Fashion",
+    "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=300&h=300&fit=crop",
+    "rating": 4.3,
+    "description": "Genuine leather jacket with modern design"
+  },
+  {
+    "id": "4",
+    "name": "Running Shoes",
+    "price": 3499,
+    "category": "Fashion",
+    "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=300&h=300&fit=crop",
+    "rating": 4.6,
+    "description": "Professional running shoes with advanced cushioning"
+  },
+  {
+    "id": "5",
+    "name": "Coffee Maker Deluxe",
+    "price": 2499,
+    "category": "Home",
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&h=300&fit=crop",
+    "rating": 4.4,
+    "description": "Automatic coffee maker with built-in grinder"
+  },
+  {
+    "id": "6",
+    "name": "Yoga Mat Premium",
+    "price": 999,
+    "category": "Sports",
+    "image": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=300&h=300&fit=crop",
+    "rating": 4.7,
+    "description": "Non-slip yoga mat with extra cushioning"
+  },
+  {
+    "id": "7",
+    "name": "Laptop Backpack",
+    "price": 1999,
+    "category": "Fashion",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop",
+    "rating": 4.2,
+    "description": "Water-resistant backpack with laptop compartment"
+  },
+  {
+    "id": "8",
+    "name": "Wireless Mouse",
+    "price": 799,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300&h=300&fit=crop",
+    "rating": 4.1,
+    "description": "Ergonomic wireless mouse with long battery life"
+  },
+  {
+    "id": "9",
+    "name": "Kitchen Knife Set",
+    "price": 3999,
+    "category": "Home",
+    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=300&fit=crop",
+    "rating": 4.9,
+    "description": "Professional stainless steel knife set"
+  },
+  {
+    "id": "10",
+    "name": "Dumbbells Set",
+    "price": 2999,
+    "category": "Sports",
+    "image": "https://images.unsplash.com/photo-1517964753933-35a3472e3f85?w=300&h=300&fit=crop",
+    "rating": 4.5,
+    "description": "Adjustable dumbbells set for home workouts"
+  },
+  {
+    "id": "11",
+    "name": "Sunglasses Premium",
+    "price": 1499,
+    "category": "Fashion",
+    "image": "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=300&h=300&fit=crop",
+    "rating": 4.3,
+    "description": "UV protection sunglasses with stylish design"
+  },
+  {
+    "id": "12",
+    "name": "Tablet Pro",
+    "price": 24999,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300&h=300&fit=crop",
+    "rating": 4.7,
+    "description": "High-performance tablet with stylus support"
+  },
+  {
+    "id": "13",
+    "name": "Gaming Keyboard",
+    "price": 4999,
+    "category": "Electronics",
+    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=300&h=300&fit=crop",
+    "rating": 4.6,
+    "description": "RGB mechanical gaming keyboard"
+  },
+  {
+    "id": "14",
+    "name": "Tennis Racket",
+    "price": 3999,
+    "category": "Sports",
+    "image": "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=300&h=300&fit=crop",
+    "rating": 4.4,
+    "description": "Professional tennis racket for advanced players"
+  },
+  {
+    "id": "15",
+    "name": "Blender Pro",
+    "price": 3499,
+    "category": "Home",
+    "image": "https://images.unsplash.com/photo-1571875222646-34a2ffd4a6c8?w=300&h=300&fit=crop",
+    "rating": 4.2,
+    "description": "High-power blender for smoothies and cooking"
+  }
+]

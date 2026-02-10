@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - ShopHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">🛍️ ShopHub</a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Continue Shopping</a></li>
+                    <li>
+                        <button id="themeToggle" class="theme-toggle">🌙</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="success-container">
+                    <div class="success-icon">✅</div>
+                    <h1>Order Placed Successfully!</h1>
+                    <p>Thank you for your purchase. Your order has been confirmed.</p>
+                    
+                    <!-- Loading Indicator -->
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading order details...</p>
+                    </div>
+                    
+                    <!-- Order Details -->
+                    <div id="orderDetails" class="order-details" style="display: none;">
+                        <!-- Order details will be loaded here -->
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                        <button class="add-to-cart-btn" onclick="window.location.href='index.html'" style="max-width: 200px;">
+                            🛍️ Continue Shopping
+                        </button>
+                        <button class="remove-btn" onclick="window.print()" style="max-width: 200px;">
+                            🖨️ Print Receipt
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center" style="padding: 2rem; color: white;">
+        <p>&copy; 2024 ShopHub - College Competition Project</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        let orderData = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOrderDetails();
+            setupTheme();
+        });
+
+        function loadOrderDetails() {
+            // Get order data from localStorage
+            const storedOrder = localStorage.getItem('lastOrder');
+            
+            if (storedOrder) {
+                orderData = JSON.parse(storedOrder);
+                renderOrderDetails();
+            } else {
+                // If no order data, redirect to home
+                window.location.href = 'index.html';
+            }
+        }
+
+        function renderOrderDetails() {
+            const orderDetailsDiv = document.getElementById('orderDetails');
+            const loadingDiv = document.getElementById('loading');
+            
+            if (!orderData || !orderDetailsDiv) return;
+            
+            // Format date
+            const orderDate = new Date(orderData.date).toLocaleString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            orderDetailsDiv.innerHTML = `
+                <h3>Order Information</h3>
+                <div style="margin-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Order ID:</strong>
+                        <span>${orderData.orderId}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Order Date:</strong>
+                        <span>${orderDate}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Status:</strong>
+                        <span style="color: #27ae60; font-weight: bold;">${orderData.status.toUpperCase()}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <strong>Payment Method:</strong>
+                        <span>${getPaymentMethodLabel(orderData.paymentMethod)}</span>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Customer Information</h3>
+                <div style="margin-top: 1rem;">
+                    <div style="margin-bottom: 0.5rem;">
+                        <strong>Name:</strong> ${orderData.customerInfo.name}
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <strong>Email:</strong> ${orderData.customerInfo.email}
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <strong>Phone:</strong> ${orderData.customerInfo.phone}
+                    </div>
+                    <div style="margin-bottom: 0.5rem;">
+                        <strong>Address:</strong> ${orderData.customerInfo.address}
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Order Items</h3>
+                <div style="margin-top: 1rem;">
+                    ${orderData.items.map(item => `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">
+                            <div>
+                                <strong>${item.name}</strong><br>
+                                <small>Quantity: ${item.quantity} × ₹${item.price.toLocaleString('en-IN')}</small>
+                            </div>
+                            <strong>₹${item.subtotal.toLocaleString('en-IN')}</strong>
+                        </div>
+                    `).join('')}
+                    
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--primary-color);">
+                        <h3>Total Amount:</h3>
+                        <h3 style="color: var(--primary-color);">₹${orderData.totalAmount.toLocaleString('en-IN')}</h3>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: var(--accent-color); border-radius: 10px; text-align: center;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">📧 Order Confirmation</h4>
+                    <p style="font-size: 0.9rem; color: var(--secondary-color);">
+                        A confirmation email has been sent to ${orderData.customerInfo.email}
+                    </p>
+                </div>
+            `;
+            
+            // Show order details, hide loading
+            orderDetailsDiv.style.display = 'block';
+            loadingDiv.style.display = 'none';
+            
+            // Clear order data from localStorage
+            localStorage.removeItem('lastOrder');
+        }
+
+        function getPaymentMethodLabel(method) {
+            const labels = {
+                'cod': 'Cash on Delivery (COD)',
+                'upi': 'UPI Payment',
+                'card': 'Credit/Debit Card',
+                'netbanking': 'Net Banking'
+            };
+            return labels[method] || method;
+        }
+
+        function setupTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+            
+            // Theme toggle functionality
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const isDark = document.body.classList.toggle('dark-mode');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+            });
+        }
+    </script>
+</body>
+</html>

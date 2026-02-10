@@ -1,0 +1,26 @@
+{
+  "orders": [
+    {
+      "orderId": "ORD1770703715005489",
+      "customerInfo": {
+        "name": "faxsjj",
+        "email": "charankm676@gmail.com",
+        "phone": "7877989809",
+        "address": "XS"
+      },
+      "paymentMethod": "netbanking",
+      "items": [
+        {
+          "productId": "1",
+          "name": "Wireless Bluetooth Headphones",
+          "price": 2999,
+          "quantity": 1,
+          "subtotal": 2999
+        }
+      ],
+      "totalAmount": 2999,
+      "date": "2026-02-10T06:08:35.005Z",
+      "status": "pending"
+    }
+  ]
+}
